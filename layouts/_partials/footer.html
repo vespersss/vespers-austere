@@ -1,0 +1,35 @@
+<footer class="site-footer">
+
+  <div class="footer-copyright">
+    © {{ now.Year }}
+  </div>
+
+  <div class="footer-links">
+
+    <div class="footer-social">
+
+      <a href="https://bsky.app/profile/vespers.xyz"
+         target="_blank"
+         rel="noopener noreferrer">
+        bluesky
+      </a>
+
+      <a href="https://www.last.fm/user/Vesperae"
+         target="_blank"
+         rel="noopener noreferrer">
+        last.fm
+      </a>
+
+      <a href="mailto:inbox@vespers.xyz">
+        inbox@vespers.xyz
+      </a>
+
+    </div>
+
+    {{- with site.Home.OutputFormats.Get "rss" }}
+      <span><a href="{{ .RelPermalink }}">{{ i18n "feed" }}</a></span>
+    {{- end }}
+
+  </div>
+
+</footer>

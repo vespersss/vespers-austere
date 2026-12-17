@@ -1,0 +1,52 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = "wherin vespers pretends to know what he's doing"
+copyright = "© vespers"
+theme = 'austere'
+
+[taxonomies]
+#  tag = "tags"
+#  category = "categories"
+  author = "author"
+  series = "series"
+
+[params]
+  description = "wherin vespers pretends to know what he's doing with a website"        # meta description, feed subtitle
+  author = "vespers"
+  keywords = "writing, reading, general nerdery"
+
+  footerText = "© 2026 vespers"                  # HTML allowed
+  favicon = "/ouroboros.svg"
+  # profilePicture = "/images/me.png"      # home page only
+  siteIcon = "/ouroboros.svg"                     # "quill", a path to your own, or ""
+  undatedPosition = "below"              # where undated pages sit in a list
+
+  [params.images]                        # responsive images
+    sizes = [512, 1024, 2048]            # srcset widths
+    defaultSize = 1024                   # width of the src fallback
+    quality = 80
+    format = "webp"                      # webp | jpeg | png | original
+
+[frontmatter]
+  date = [
+    "6th date finished",
+    "5th date finished",
+    "4th date finished",
+    "3rd date finished",
+    "2nd date finished",
+    "1st date finished",
+    "date created"
+  ]
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Reading"
+    pageRef = "/books"
+    weight = 20

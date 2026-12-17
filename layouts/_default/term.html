@@ -1,0 +1,29 @@
+{{ define "main" }}
+
+{{ $books := .Pages }}
+
+<section class="reading-list taxonomy-reading-list">
+
+  <h1>{{ .Title }}</h1>
+
+  <p class="reading-count">
+    {{ len $books }}
+    {{ if eq (len $books) 1 }}book{{ else }}books{{ end }}
+  </p>
+
+  <div class="book-grid">
+
+    {{ range $books.ByTitle }}
+      {{ partial "book-card.html" . }}
+    {{ end }}
+
+  </div>
+
+  <p class="featured-reading-link">
+    <a href="{{ "/books/" | relURL }}">← Back to all books</a>
+  </p>
+
+</section>
+
+{{ end }}
+

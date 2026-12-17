@@ -1,0 +1,175 @@
+
+{{ define "main" }}
+
+{{ $books := slice }}
+{{ $booksSection := site.GetPage "/books" }}
+
+{{ range $booksSection.RegularPages }}
+
+  {{ $isBook := false }}
+
+  {{ range .Params.media }}
+    {{ if eq (lower .) "book" }}
+      {{ $isBook = true }}
+    {{ end }}
+  {{ end }}
+
+  {{ if $isBook }}
+
+    {{ $reads := slice }}
+
+    {{ range $key, $value := .Params }}
+
+      {{ if strings.HasSuffix (lower $key) "date finished" }}
+
+        {{ with $value }}
+
+          {{ $finishDate := time.AsTime . }}
+
+          {{ $reads = $reads | append (dict
+            "date" ($finishDate.Format "2006-01-02")
+            "year" $finishDate.Year
+          ) }}
+
+        {{ end }}
+
+      {{ end }}
+
+    {{ end }}
+
+    {{ if gt (len $reads) 0 }}
+
+      {{ $books = $books | append (dict
+        "page" .
+        "reads" $reads
+        "rating" (default 0 .Params.rating)
+      ) }}
+
+    {{ end }}
+
+  {{ end }}
+
+{{ end }}
+
+<section class="reading-list">
+
+  <h1 id="reading-heading">What I read</h1>
+
+  <div class="reading-controls">
+
+    <div class="year-selector">
+  <span>Year:</span>
+  <div id="reading-years" class="year-buttons"></div>
+</div>
+
+    <div class="sort-selector">
+      <span>Sort by:</span>
+
+      <button type="button" data-sort="date">
+        Date ↓
+      </button>
+
+      <button type="button" data-sort="rating">
+        Rating ↓
+      </button>
+    </div>
+
+  </div>
+
+  <p id="reading-count" class="reading-count"></p>
+
+  <div class="book-grid" id="book-list">
+
+    {{ range $books }}
+
+      {{ $page := .page }}
+
+      <article
+        class="book-card"
+        data-reads="{{ .reads | jsonify }}"
+        data-rating="{{ .rating }}"
+      >
+
+        <div class="book-card-content">
+
+
+
+         {{ with $page.Params.cover }}
+    <div class="book-cover">
+      <img
+        src="{{ . | safeURL }}"
+        alt="Cover of {{ or $page.Title $page.File.ContentBaseName }}"
+        loading="lazy"
+      >
+    </div>
+  {{ end }}
+
+<h2 class="book-title">
+  {{ if $page.Params.review }}
+    <a href="{{ $page.RelPermalink }}">
+      {{ or $page.Title $page.File.ContentBaseName }}
+    </a>
+  {{ else }}
+    {{ or $page.Title $page.File.ContentBaseName }}
+  {{ end }}
+</h2>
+
+         {{ with $page.Params.author }}
+  <p class="book-author">
+    {{ range $index, $name := . }}
+      {{ if $index }}, {{ end }}
+      <a href="{{ printf "/author/%s/" ($name | urlize) | relURL }}">
+        {{ $name }}
+      </a>
+    {{ end }}
+  </p>
+{{ end }}
+
+          {{ with $page.Params.series }}
+  <p class="book-series">
+    {{ range $index, $name := . }}
+      {{ if $index }}, {{ end }}
+      <a href="{{ printf "/series/%s/" ($name | urlize) | relURL }}">
+        {{ $name }}
+      </a>
+    {{ end }}
+  </p>
+{{ end }}
+
+        </div>
+
+        <div class="book-card-footer">
+
+          <div class="book-meta">
+
+            <span class="book-date"></span>
+
+            <span class="book-rating">
+              {{ if .rating }}
+                {{ .rating }}/5
+              {{ else }}
+                Not rated
+              {{ end }}
+            </span>
+
+          </div>
+
+          <span class="book-read-count">
+            {{ len .reads }}
+            {{ if eq (len .reads) 1 }}read{{ else }}reads{{ end }}
+            total
+          </span>
+
+        </div>
+
+      </article>
+
+    {{ end }}
+
+  </div>
+
+</section>
+
+<script src="/js/books.js" defer></script>
+
+{{ end }}

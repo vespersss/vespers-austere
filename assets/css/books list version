@@ -1,0 +1,85 @@
+
+.reading-list {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.reading-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.year-selector,
+.sort-selector {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.year-selector select,
+.reading-controls button {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.reading-controls button {
+    cursor: pointer;
+}
+
+.reading-controls button:hover,
+.reading-controls button.active {
+    background: currentColor;
+    color: var(--background-color, white);
+}
+
+.reading-count {
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+.book-entry {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.book-entry[hidden] {
+    display: none;
+}
+
+.book-entry h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.25rem;
+}
+
+.book-entry h2 a {
+    text-decoration: none;
+}
+
+.book-author {
+    margin: 0.3rem 0;
+    opacity: 0.8;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.book-series {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.book-read-count {
+    opacity: 0.7;
+}

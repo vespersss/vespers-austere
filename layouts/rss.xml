@@ -1,0 +1,81 @@
+
+{{- $booksSection := site.GetPage "/books" -}}
+{{- $entries := slice -}}
+
+{{- with $booksSection -}}
+{{- range .RegularPages -}}
+
+{{- $page := . -}}
+{{- $isBook := false -}}
+
+{{- range .Params.media -}}
+{{- if eq (lower .) "book" -}}
+{{- $isBook = true -}}
+{{- end -}}
+{{- end -}}
+
+{{- if $isBook -}}
+{{- range $key, $value := $page.Params -}}
+
+{{- if strings.HasSuffix (lower $key) "date finished" -}}
+{{- with $value -}}
+
+{{- $date := time.AsTime . -}}
+
+{{- $entries = $entries | append (dict
+"page" $page
+"date" $date
+"dateString" ($date.Format "2006-01-02")
+) -}}
+
+{{- end -}}
+{{- end -}}
+
+{{- end -}}
+{{- end -}}
+
+{{- end -}}
+{{- end -}}
+
+{{- $entries = sort $entries "dateString" "desc" -}}
+
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0">
+    <channel>
+        <title>{{ site.Title }} - Reading activity</title>
+        <link>{{ site.BaseURL }}books/</link>
+        <description>Books I've finished reading, including rereads.</description>
+        <language>{{ site.Language.Locale | default "en" }}</language>
+
+        {{- range $entries }}
+
+        {{- $page := .page -}}
+        {{- $date := .date -}}
+        {{- $title := or $page.Title $page.File.ContentBaseName -}}
+
+        <item>
+            <title>Finished reading: {{ $title }}</title>
+
+            <link>{{ $page.Permalink }}</link>
+
+            <guid isPermaLink="false">{{ printf "%s-%s" $page.RelPermalink .dateString }}</guid>
+
+            <pubDate>{{ $date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+
+            <description>
+                {{- with $page.Params.authors | default $page.Params.author }}
+                By {{ delimit . ", " }}.
+                {{- end }}
+
+                {{- with $page.Params.rating }}
+                Rating: {{ . }}/5.
+                {{- end }}
+
+                Finished reading on {{ $date.Format "2 January 2006" }}.
+            </description>
+        </item>
+
+        {{- end }}
+
+    </channel>
+</rss>

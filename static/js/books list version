@@ -1,0 +1,198 @@
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const list = document.getElementById("book-list");
+    const yearSelector = document.getElementById("reading-year");
+    const countDisplay = document.getElementById("reading-count");
+
+    if (!list || !yearSelector) return;
+
+    const books = Array.from(
+        list.querySelectorAll(".book-entry")
+    );
+
+    const buttons = document.querySelectorAll("[data-sort]");
+
+    let currentSort = "date";
+    let descending = true;
+
+    // Parse reading history for every book
+    books.forEach(book => {
+        book.reads = JSON.parse(book.dataset.reads);
+    });
+
+    // Find all years represented in the archive
+    const years = [
+        ...new Set(
+            books.flatMap(book =>
+            book.reads.map(read => Number(read.year))
+            )
+        )
+    ].sort((a, b) => b - a);
+
+    if (years.length === 0) {
+        yearSelector.disabled = true;
+        countDisplay.textContent = "No completed books yet.";
+        return;
+    }
+
+    // Select the current year if available,
+    // otherwise select the most recent reading year.
+    const currentYear = new Date().getFullYear();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedYear = Number(params.get("year"));
+
+    const selectedYear = years.includes(requestedYear)
+    ? requestedYear
+    : years.includes(currentYear)
+    ? currentYear
+    : years[0];
+
+    // Populate year selector
+    years.forEach(year => {
+        const option = document.createElement("option");
+
+        option.value = year;
+        option.textContent = year;
+
+        yearSelector.appendChild(option);
+    });
+
+    yearSelector.value = selectedYear;
+
+    function updateYear(year) {
+
+        year = Number(year);
+
+        // Update URL without reloading
+        const url = new URL(window.location.href);
+        url.searchParams.set("year", year);
+
+        window.history.replaceState({}, "", url);
+
+        let visibleCount = 0;
+
+        books.forEach(book => {
+
+            const yearReads = book.reads.filter(
+                read => Number(read.year) === year
+            );
+
+            const visible = yearReads.length > 0;
+
+            book.hidden = !visible;
+
+            if (!visible) return;
+
+            visibleCount++;
+
+            // Find latest completion date in selected year
+            const latestDate = yearReads
+            .map(read => read.date)
+            .sort()
+            .at(-1);
+
+            book.dataset.date = latestDate;
+
+            // Display the date
+            const dateElement = book.querySelector(".book-date");
+
+            const [y, m, d] = latestDate.split("-").map(Number);
+
+            const formattedDate = new Date(y, m - 1, d)
+            .toLocaleDateString(undefined, {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            dateElement.textContent = "Finished: " + formattedDate;
+
+        });
+
+        countDisplay.textContent =
+        visibleCount +
+        (visibleCount === 1 ? " book read in " : " books read in ") +
+        year;
+
+        sortBooks(currentSort, false);
+
+    }
+
+    function sortBooks(type, toggle = true) {
+
+        if (toggle) {
+
+            if (currentSort === type) {
+                descending = !descending;
+            } else {
+                currentSort = type;
+                descending = true;
+            }
+
+        }
+
+        const visibleBooks = books.filter(
+            book => !book.hidden
+        );
+
+        visibleBooks.sort((a, b) => {
+
+            let comparison = 0;
+
+            if (type === "date") {
+                comparison = a.dataset.date.localeCompare(
+                    b.dataset.date
+                );
+            }
+
+            if (type === "rating") {
+                comparison =
+                Number(a.dataset.rating) -
+                Number(b.dataset.rating);
+            }
+
+            return descending ? -comparison : comparison;
+
+        });
+
+        visibleBooks.forEach(book => list.appendChild(book));
+
+        buttons.forEach(button => {
+
+            const active = button.dataset.sort === type;
+
+            button.classList.toggle("active", active);
+
+            const label = active
+            ? (descending ? " ↓" : " ↑")
+            : "";
+
+            button.textContent =
+            (type === button.dataset.sort ? "" : "") +
+            (button.dataset.sort === "date" ? "Date" : "Rating") +
+            label;
+
+        });
+
+    }
+
+    // Year changes
+    yearSelector.addEventListener("change", () => {
+        updateYear(yearSelector.value);
+    });
+
+    // Sorting buttons
+    buttons.forEach(button => {
+
+        button.addEventListener("click", () => {
+            sortBooks(button.dataset.sort);
+        });
+
+    });
+
+    // Initial display
+    updateYear(selectedYear);
+
+});

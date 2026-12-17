@@ -1,0 +1,122 @@
+
+{{- $page := . -}}
+{{- $reads := slice -}}
+
+{{/* Collect all recorded completion dates */}}
+{{- range $key, $value := $page.Params -}}
+  {{- if strings.HasSuffix (lower $key) "date finished" -}}
+    {{- with $value -}}
+      {{- $date := time.AsTime . -}}
+      {{- $reads = $reads | append (dict
+        "date" ($date.Format "2006-01-02")
+        "year" $date.Year
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sortedReads := sort $reads "date" "desc" -}}
+{{- $latestDate := "" -}}
+{{- with $sortedReads -}}
+  {{- $latestDate = (index . 0).date -}}
+{{- end -}}
+
+{{- $authors := $page.Params.authors | default $page.Params.author -}}
+{{- $series := $page.Params.series -}}
+
+<article
+  class="book-card"
+  data-reads="{{ $reads | jsonify }}"
+  data-rating="{{ $page.Params.rating | default 0 }}"
+  data-date="{{ $latestDate }}"
+>
+
+  <div class="book-card-content">
+
+    {{ with $page.Params.cover }}
+      <div class="book-cover">
+        <img
+          src="{{ . | relURL }}"
+          alt="Cover of {{ or $page.Title $page.File.ContentBaseName }}"
+          loading="lazy"
+        >
+      </div>
+    {{ end }}
+
+    <h2 class="book-title">
+      {{ if $page.Params.review }}
+        <a href="{{ $page.RelPermalink }}">
+          {{ or $page.Title $page.File.ContentBaseName }}
+        </a>
+      {{ else }}
+        {{ or $page.Title $page.File.ContentBaseName }}
+      {{ end }}
+    </h2>
+
+   {{ $authors := $page.Params.authors | default $page.Params.author }}
+
+{{ with $authors }}
+  <p class="book-author">
+    {{ range $index, $name := . }}
+      {{ if $index }}, {{ end }}
+      <a href="{{ printf "/author/%s/" ($name | urlize) | relURL }}">
+        {{ $name }}
+      </a>
+    {{ end }}
+  </p>
+{{ end }}
+
+    {{ with $series }}
+      <p class="book-series">
+        {{ range $index, $name := . }}
+          {{ if $index }}, {{ end }}
+          {{ with site.GetPage (printf "/series/%s" ($name | urlize)) }}
+            <a href="{{ .RelPermalink }}">{{ $name }}</a>
+          {{ else }}
+            {{ $name }}
+          {{ end }}
+        {{ end }}
+      </p>
+    {{ end }}
+
+  </div>
+
+  <div class="book-card-footer">
+
+    <div class="book-meta">
+
+      <span class="book-date">
+        {{ with $latestDate }}
+          {{ (time.AsTime .).Format "January 2006" }}
+        {{ end }}
+      </span>
+
+      <span class="book-rating">
+        {{ with $page.Params.rating }}
+          {{ . }}/5
+        {{ else }}
+          Not rated
+        {{ end }}
+      </span>
+
+    </div>
+
+    <div class="book-card-bottom">
+
+      <span class="book-read-count">
+        {{ len $reads }}
+        {{ if eq (len $reads) 1 }}read{{ else }}reads{{ end }}
+        total
+      </span>
+
+      {{ if $page.Params.review }}
+        <a class="book-review-link" href="{{ $page.RelPermalink }}">
+          Review →
+        </a>
+      {{ end }}
+
+    </div>
+
+  </div>
+
+</article>

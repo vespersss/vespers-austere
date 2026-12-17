@@ -1,0 +1,107 @@
+
+<hr>
+
+{{- $currentYear := now.Year }}
+{{- $booksSection := site.GetPage "/books" }}
+{{- $featuredBooks := slice }}
+
+{{- with $booksSection }}
+
+  {{- range .RegularPages }}
+
+    {{- if eq (int .Params.rating) 5 }}
+
+      {{- $readThisYear := false }}
+
+      {{- range $key, $value := .Params }}
+
+        {{- if strings.HasSuffix (lower $key) "date finished" }}
+
+          {{- with $value }}
+            {{- $finishDate := time.AsTime . }}
+
+            {{- if eq $finishDate.Year $currentYear }}
+              {{- $readThisYear = true }}
+            {{- end }}
+
+          {{- end }}
+
+        {{- end }}
+
+      {{- end }}
+
+      {{- if $readThisYear }}
+        {{- $featuredBooks = $featuredBooks | append . }}
+      {{- end }}
+
+    {{- end }}
+
+  {{- end }}
+
+{{- end }}
+
+<section class="featured-reading">
+
+  <h2>{{ $currentYear }} five star books</h2>
+
+  {{- if gt (len $featuredBooks) 0 }}
+
+    <div class="featured-book-grid">
+
+      {{- range $featuredBooks }}
+      {{- $book := . }}
+
+        <article class="featured-book-card">
+
+          {{- with .Params.cover }}
+            <div class="featured-book-cover">
+              <img
+                src="{{ . | relURL }}"
+                alt="Cover of {{ or $book.Title $book.File.ContentBaseName }}"
+                loading="lazy"
+              >
+            </div>
+          {{- end }}
+
+          <div class="featured-book-info">
+
+            <h3>
+              {{- if .Params.review }}
+                <a href="{{ .RelPermalink }}">
+                  {{ or .Title .File.ContentBaseName }}
+                </a>
+              {{- else }}
+                {{ or .Title .File.ContentBaseName }}
+              {{- end }}
+            </h3>
+
+            {{- with .Params.author }}
+<p class="book-author">
+    {{ range $index, $name := . }}
+      {{ if $index }}, {{ end }}
+      <a href="{{ printf "/author/%s/" ($name | urlize) | relURL }}">
+        {{ $name }}
+      </a>
+    {{ end }}
+  </p>
+            {{- end }}
+
+          </div>
+
+        </article>
+
+      {{- end }}
+
+    </div>
+
+  {{- else }}
+
+    <p>No five-star books recorded yet this year.</p>
+
+  {{- end }}
+
+  <p class="featured-reading-link">
+    <a href="{{ "/books/" | relURL }}">everything i've read →</a>
+  </p>
+
+</section>

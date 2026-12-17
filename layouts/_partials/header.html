@@ -1,0 +1,61 @@
+
+{{- $icon := site.Params.siteIcon | default "quill" -}}
+
+<header>
+  <div class="header-bar">
+
+    <span class="header-brand">
+
+      {{- if eq $icon "quill" -}}
+        {{- with resources.Get "icons/quill.svg" }}
+          {{ .Content | safeHTML }}
+        {{ end -}}
+      {{- else if $icon -}}
+        <img src="{{ $icon | relURL }}" class="custom-icon" alt="">
+      {{- end }}
+
+      <a href="{{ "" | relLangURL }}">
+        <strong>{{ site.Title }}</strong>
+      </a>
+
+      {{- with site.Params.strapline }}
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="desc">{{ . }}</span>
+      {{- end }}
+
+    </span>
+
+    {{- with site.Menus.main }}
+
+      {{- $current := $.RelPermalink }}
+      {{- $home := "" | relLangURL }}
+
+      <nav class="header-nav" aria-label="Main navigation">
+
+       {{- $current := strings.TrimSuffix "/" $.RelPermalink }}
+
+{{- range . }}
+
+  {{- $url := .URL | relLangURL }}
+
+  {{- with .Page }}
+    {{- $url = .RelPermalink }}
+  {{- end }}
+
+  {{- $url = strings.TrimSuffix "/" $url }}
+
+  {{- $active := eq $current $url }}
+
+  <a href="{{ $url }}{{ if eq $url "" }}/{{ end }}"
+     {{- if $active }} class="active"{{ end }}>
+    {{ .Name }}
+  </a>
+
+{{- end }}
+
+      </nav>
+
+    {{- end }}
+
+  </div>
+</header>

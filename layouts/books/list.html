@@ -1,0 +1,95 @@
+
+{{ define "main" }}
+
+{{ $books := slice }}
+{{ $booksSection := site.GetPage "/books" }}
+
+{{ range $booksSection.RegularPages }}
+
+  {{ $isBook := false }}
+
+  {{ range .Params.media }}
+    {{ if eq (lower .) "book" }}
+      {{ $isBook = true }}
+    {{ end }}
+  {{ end }}
+
+  {{ if $isBook }}
+
+    {{ $reads := slice }}
+
+    {{ range $key, $value := .Params }}
+
+      {{ if strings.HasSuffix (lower $key) "date finished" }}
+
+        {{ with $value }}
+
+          {{ $finishDate := time.AsTime . }}
+
+          {{ $reads = $reads | append (dict
+            "date" ($finishDate.Format "2006-01-02")
+            "year" $finishDate.Year
+          ) }}
+
+        {{ end }}
+
+      {{ end }}
+
+    {{ end }}
+
+    {{ if gt (len $reads) 0 }}
+
+      {{ $books = $books | append (dict
+        "page" .
+        "reads" $reads
+        "rating" (default 0 .Params.rating)
+      ) }}
+
+    {{ end }}
+
+  {{ end }}
+
+{{ end }}
+
+<section class="reading-list">
+
+  <h1 id="reading-heading">What I read</h1>
+
+  <div class="reading-controls">
+
+    <div class="year-selector">
+      <span>Year:</span>
+      <div id="reading-years" class="year-buttons"></div>
+    </div>
+
+    <div class="sort-selector">
+      <span>Sort by:</span>
+
+      <button type="button" data-sort="date">
+        Date ↓
+      </button>
+
+      <button type="button" data-sort="rating">
+        Rating ↓
+      </button>
+    </div>
+
+  </div>
+
+  <p id="reading-count" class="reading-count"></p>
+
+  <div class="book-grid" id="book-list">
+
+    {{ range $books }}
+
+      {{ partial "book-card.html" .page }}
+
+    {{ end }}
+
+  </div>
+
+</section>
+
+<script src="/js/books.js" defer></script>
+
+{{ end }}
