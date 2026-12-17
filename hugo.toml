@@ -1,6 +1,6 @@
 baseURL = 'https://vespers.xyz'
 locale = 'en-us'
-title = "wherin vespers pretends to know what he's doing"
+title = "wherein vespers pretends to know what he's doing"
 copyright = "© vespers"
 theme = 'austere'
 
@@ -11,7 +11,7 @@ theme = 'austere'
   series = "series"
 
 [params]
-  description = "wherin vespers pretends to know what he's doing with a website"        # meta description, feed subtitle
+  description = "wherein vespers pretends to know what he's doing with a website"        # meta description, feed subtitle
   author = "vespers"
   keywords = "writing, reading, general nerdery"
 
