@@ -50,3 +50,7 @@ theme = 'austere'
     name = "Reading"
     pageRef = "/books"
     weight = 20
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
