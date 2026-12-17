@@ -9,7 +9,15 @@
 
   {{- range .RegularPages }}
 
-    {{- if eq (int .Params.rating) 5 }}
+    {{- $isBookOrComic := false }}
+
+    {{- range .Params.media }}
+      {{- if in (slice "book" "comic") (lower .) }}
+        {{- $isBookOrComic = true }}
+      {{- end }}
+    {{- end }}
+
+    {{- if and $isBookOrComic (eq (int .Params.rating) 5) }}
 
       {{- $readThisYear := false }}
 
@@ -39,6 +47,7 @@
   {{- end }}
 
 {{- end }}
+
 
 <section class="featured-reading">
 

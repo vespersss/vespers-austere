@@ -11,5 +11,5 @@ media:
   - Comic
 rating: 5
 series:
-  - Wicked & Divine
+  - Wicked + Divine
 ---

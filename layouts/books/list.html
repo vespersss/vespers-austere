@@ -9,7 +9,7 @@
   {{ $isBook := false }}
 
   {{ range .Params.media }}
-    {{ if eq (lower .) "book" }}
+    {{ if in (slice "book" "comic") (lower .) }}
       {{ $isBook = true }}
     {{ end }}
   {{ end }}
