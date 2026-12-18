@@ -95,6 +95,12 @@
   </p>
             {{- end }}
 
+            {{ if .Params.review }}
+        <a class="book-review-link" href="{{ .RelPermalink }}">
+          Review →
+        </a>
+      {{ end }}
+
           </div>
 
         </article>
