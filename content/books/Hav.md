@@ -10,4 +10,11 @@ media:
 rating: 5
 series:
   - Barely a Book Club
+review: true
 ---
+
+# Review
+
+This book was truly excellent. A masterpiece of fictional worldbuilding and description - her ability to weave the place's history into her description of the place she's 'visiting' is wonderful (such as the 'canal dug by the Spartans in their investiture of Athenian Hav'), and the series of imperial powers that rule this tiny city.
+
+You can see why people would believe this tiny peninsula in Asia Minor - maybe where Troy was, about - actually existed. It's a wonder of setting description and clearly based on a deep understanding of the world and the area. 

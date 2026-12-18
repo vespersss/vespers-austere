@@ -12,4 +12,11 @@ media:
 rating: 5
 series:
   - The Sprawl
+review: true
 ---
+
+# Review
+
+Man, this man really can write, though.
+
+The final Straylight Run is really great heist writing - with Case continually tabbing back and forth so we get Molly's perspective as she does the manual B&E, and case and Dixie Flatline in the matrix, and Case and the rastafarian out in the spaceship, and how it cuts and cuts and chops back and forth - really some extremely good shit. 

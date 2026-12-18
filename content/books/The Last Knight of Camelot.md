@@ -10,4 +10,13 @@ media:
 rating: 5
 series:
   - Arthuriana
+review: true
 ---
+
+# Review
+
+Baldry's Kay is exactly my kind of character - deeply wounded, heartsore, full of love that is hardly returned. Sharp and cruel, smart but not wise, a decent man in the ways that matter and unable to pretend in the ways that matter to the people around him. 
+
+It ends on the first of the stories of him she wrote - just a couple pages - Kay dying long after the rest, and Arthur bringing him to the true Camelot in heaven. 
+
+Brutal, bittersweet, gorgeous all the way through. 

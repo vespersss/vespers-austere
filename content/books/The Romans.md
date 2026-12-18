@@ -12,4 +12,11 @@ author:
 media:
   - Book
 rating: 3
+review: true
 ---
+
+# Review
+
+This was interesting to read. Essentially a hagiography of the Romans. It was nothing like a modern history book, and in fact was essentially not a history book, but it had some interesting perspectives on the Roman people and the 'Roman Genius'.
+
+And it was incredibly harsh on ol Julius Caesar, which I always appreciate even as an avowed Julius fan (and even greater Octavian stan).

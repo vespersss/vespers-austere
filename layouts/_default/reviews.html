@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{- $booksSection := site.GetPage "/books" }}
+{{- $reviewedBooks := slice }}
+
+{{- with $booksSection }}
+
+  {{- range .RegularPages }}
+
+    {{- $isBookOrComic := false }}
+
+    {{- range .Params.media }}
+      {{- if in (slice "book" "comic") (lower .) }}
+        {{- $isBookOrComic = true }}
+      {{- end }}
+    {{- end }}
+
+    {{- if and $isBookOrComic (eq .Params.review true) }}
+      {{- $reviewedBooks = $reviewedBooks | append . }}
+    {{- end }}
+
+  {{- end }}
+
+{{- end }}
+
+<section class="featured-reading">
+
+  <h1>Book reviews</h1>
+
+  {{- if gt (len $reviewedBooks) 0 }}
+
+    <div class="featured-book-grid">
+
+      {{- range $reviewedBooks }}
+      {{- $book := . }}
+
+        <article class="featured-book-card">
+
+          {{- with .Params.cover }}
+            <div class="featured-book-cover">
+              <img
+                src="{{ . | relURL }}"
+                alt="Cover of {{ or $book.Title $book.File.ContentBaseName }}"
+                loading="lazy"
+              >
+            </div>
+          {{- end }}
+
+          <div class="featured-book-info">
+
+            <h3>
+              <a href="{{ .RelPermalink }}">
+                {{ or .Title .File.ContentBaseName }}
+              </a>
+            </h3>
+
+            {{- with .Params.author }}
+              <p class="book-author">
+                {{ range $index, $name := . }}
+                  {{ if $index }}, {{ end }}
+                  <a href="{{ printf "/author/%s/" ($name | urlize) | relURL }}">
+                    {{ $name }}
+                  </a>
+                {{ end }}
+              </p>
+            {{- end }}
+
+          </div>
+
+        </article>
+
+      {{- end }}
+
+    </div>
+
+  {{- else }}
+
+    <p>No book reviews recorded yet.</p>
+
+  {{- end }}
+
+</section>
+{{ end }}

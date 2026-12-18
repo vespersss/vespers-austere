@@ -12,4 +12,13 @@ media:
 rating: 5
 series:
   - Homer
+review: true
 ---
+
+# Review
+
+Lattimore's odd, loose hexameter may not have the stylistic weight of another translator, but to me it captures the feeling of the Iliad better than any except perhaps **Christopher Logue**, who is incomparable (and doing something that is distinctly not this.)
+
+Lattimore is driving for the same mixture of 'plain-text understanding' and poetry that Emily Wilson is, and while hers is perhaps more technically proficient - and clearer to the modern eye - I still prefer the Lattimore myself. 
+
+This is one of my favorite works of poetry. 

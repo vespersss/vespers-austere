@@ -11,4 +11,11 @@ media:
 rating: 4
 series:
   - Barely a Book Club
+review: true
 ---
+
+# Review
+
+This book is basically a series of unconnected (except thematically) portraits of various times in the history of a long and vast empire. It's very... gestural. It's a wonderful book as writing, but it never really reaches the point of telling a story or giving you more than flashes of insight.
+
+

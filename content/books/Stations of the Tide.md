@@ -8,4 +8,14 @@ author:
 media:
   - Book
 rating: 5
+review: true
 ---
+
+# Review
+
+
+Some weird posthuman shit, a stupid incredible posthuman space bureaucracy. A man chasing down someone who possibly stole proscribed technology on a truly strange alien world settled by humans who only sort of adapt to living there. 
+
+An unnamed protagonist, but still a very human one. Someone who feels out of their depth the whole time, until you realize that actually they are a lot scarier than they ever let on, and in fact the people who are fucking with them are the ones out of their depth. 
+
+Sort of like if Gene Wolfe wrote Retief. A great book. 
