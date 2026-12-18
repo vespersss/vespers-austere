@@ -10,4 +10,5 @@ media:
 rating: 5
 series:
   - Earthsea
+reread: true
 ---

@@ -11,6 +11,7 @@ rating: 4
 series:
   - The Lord of the Rings
 review: true
+reread: true
 ---
 
 # Review

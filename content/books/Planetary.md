@@ -10,4 +10,5 @@ media:
 rating: 4
 series:
   - Planetary
+reread: true
 ---

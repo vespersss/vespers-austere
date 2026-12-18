@@ -10,4 +10,5 @@ author:
   - John Ringo
 series:
   - Posleen
+reread: true
 ---

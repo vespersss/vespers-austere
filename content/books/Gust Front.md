@@ -10,4 +10,5 @@ media:
 rating: 3
 series:
   - Posleen
+reread: true
 ---

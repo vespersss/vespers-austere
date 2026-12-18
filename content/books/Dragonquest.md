@@ -8,6 +8,7 @@ author:
 media:
   - Book
 rating: 3
+reread: true
 series:
   - Pern
 ---

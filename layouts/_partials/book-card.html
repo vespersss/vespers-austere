@@ -109,10 +109,18 @@
     <div class="book-card-bottom">
 
       <span class="book-read-count">
-        {{ len $reads }}
-        {{ if eq (len $reads) 1 }}read{{ else }}reads{{ end }}
-        total
-      </span>
+  {{ if eq (len $reads) 1 }}
+    read once
+  {{ else }}
+    {{ len $reads }} reads total
+  {{ end }}
+
+  {{ if $page.Params.reread }}
+    <span class="book-reread-note">
+      (read previously before 2017)
+    </span>
+  {{ end }}
+</span>
 
       {{ if $page.Params.review }}
         <a class="book-review-link" href="{{ $page.RelPermalink }}">

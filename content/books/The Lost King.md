@@ -11,4 +11,5 @@ media:
 rating: 3
 series:
   - Star of the Guardians
+reread: true
 ---

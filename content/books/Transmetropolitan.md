@@ -9,4 +9,5 @@ cast:
 media:
   - Comic
 rating: 5
+reread: true
 ---

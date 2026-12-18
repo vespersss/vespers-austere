@@ -11,4 +11,5 @@ media:
 rating: 4
 series:
   - Valdemar
+reread: true
 ---

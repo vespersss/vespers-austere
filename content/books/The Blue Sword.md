@@ -13,4 +13,5 @@ media:
 rating: 5
 series:
   - Damar
+reread: true
 ---

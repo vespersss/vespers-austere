@@ -13,6 +13,7 @@ rating: 5
 series:
   - The Sprawl
 review: true
+reread: true
 ---
 
 # Review

@@ -13,4 +13,5 @@ rating: 4
 series:
   - Valdemar
   - Darian
+reread: true
 ---

@@ -11,4 +11,5 @@ media:
 rating: 4
 series:
   - Harry Dresden
+reread: true
 ---

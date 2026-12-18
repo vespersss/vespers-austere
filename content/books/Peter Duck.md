@@ -11,4 +11,5 @@ media:
 rating: 4
 series:
   - Swallows and Amazons
+reread: true
 ---

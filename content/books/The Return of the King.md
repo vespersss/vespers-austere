@@ -11,4 +11,5 @@ media:
 rating: 5
 series:
   - The Lord of the Rings
+reread: true
 ---

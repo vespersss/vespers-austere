@@ -9,6 +9,7 @@ media:
   - Book
 rating: 5
 review: true
+reread: true
 ---
 
 # Review

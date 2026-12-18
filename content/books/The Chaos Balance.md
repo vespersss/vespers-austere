@@ -11,4 +11,5 @@ media:
 rating: 2
 series:
   - Recluce
+reread: true
 ---

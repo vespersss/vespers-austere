@@ -12,4 +12,5 @@ media:
 rating: 5
 series:
   - Honor Harrington
+reread: true
 ---

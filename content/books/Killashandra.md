@@ -11,4 +11,5 @@ media:
 rating: 3
 series:
   - Crystal Singer
+reread: true
 ---

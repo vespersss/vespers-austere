@@ -12,4 +12,5 @@ media:
 rating: 4
 series:
   - Starfire
+reread: true
 ---

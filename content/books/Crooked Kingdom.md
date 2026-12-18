@@ -12,4 +12,5 @@ rating: 5
 director:
 series:
   - Grishaverse
+reread: true
 ---

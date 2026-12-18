@@ -11,4 +11,5 @@ media:
 rating: 4
 series:
   - Vorkosigan
+reread: true
 ---

@@ -12,4 +12,5 @@ media:
 rating: 5
 series:
   - Zones of Thought
+reread: true
 ---

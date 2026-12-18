@@ -12,4 +12,5 @@ rating: 5
 series:
   - Tortall
   - Song of the Lioness
+reread: true
 ---
