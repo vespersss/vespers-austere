@@ -84,6 +84,12 @@
       </p>
     {{ end }}
 
+    {{ if $page.Params.review }}
+        <a class="book-review-link" href="{{ $page.RelPermalink }}">
+          Review →
+        </a>
+      {{ end }}
+
   </div>
 
   <div class="book-card-footer">
@@ -122,11 +128,7 @@
   {{ end }}
 </span>
 
-      {{ if $page.Params.review }}
-        <a class="book-review-link" href="{{ $page.RelPermalink }}">
-          Review →
-        </a>
-      {{ end }}
+
 
     </div>
 
