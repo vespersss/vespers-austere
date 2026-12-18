@@ -54,7 +54,7 @@
         {{- $title := or $page.Title $page.File.ContentBaseName -}}
 
         <item>
-            <title>Finished reading: {{ $title }}</title>
+            <title>{{ if $page.Params.review }}Read and reviewed{{ else }}Finished reading{{ end }}: {{ $title }}</title>
 
             <link>{{ $page.Permalink }}</link>
 
