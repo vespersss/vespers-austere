@@ -26,6 +26,11 @@
 
 <article
   class="book-card"
+  data-search="{{ delimit (slice
+  (or $page.Title $page.File.ContentBaseName)
+  (delimit (default (slice) $authors) " ")
+  (delimit (default (slice) $series) " ")
+) " " | lower | htmlEscape }}"
   data-reads="{{ $reads | jsonify }}"
   data-rating="{{ $page.Params.rating | default 0 }}"
   data-date="{{ $latestDate }}"

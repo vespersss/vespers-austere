@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const yearContainer = document.getElementById("reading-years");
     const countDisplay = document.getElementById("reading-count");
     const heading = document.getElementById("reading-heading");
+    const searchInput = document.getElementById("book-search");
 
     if (!list || !yearContainer) return;
 
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentSort = "date";
     let descending = true;
+    let activeYear = "all";
 
     books.forEach(book => {
         book.reads = JSON.parse(book.dataset.reads);
@@ -47,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ? Number(requestedYear)
     : years[0];
 
-    let activeYear = selectedYear;
+    activeYear = selectedYear;
 
     // Create year buttons
     const availableYears = ["all", ...years];
@@ -96,17 +98,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+        applyFilters();
+
+    }
+
+    // Apply year and search filters together
+    function applyFilters() {
+
+        const query = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
         let visibleCount = 0;
 
         books.forEach(book => {
 
-            const relevantReads = year === "all"
+            const relevantReads = activeYear === "all"
             ? book.reads
             : book.reads.filter(
-                read => Number(read.year) === year
+                read => Number(read.year) === activeYear
             );
 
-            book.hidden = relevantReads.length === 0;
+            // Check search against title, author and series
+            const searchableText = (
+                book.dataset.search ||
+                book.textContent
+            ).toLowerCase();
+
+            const matchesSearch =
+            !query || searchableText.includes(query);
+
+            const matchesYear = relevantReads.length > 0;
+
+            book.hidden = !matchesYear || !matchesSearch;
 
             if (book.hidden) return;
 
@@ -134,15 +158,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        countDisplay.textContent =
-        year === "all"
-        ? `${visibleCount} books since 2017`
-        : `${visibleCount} ${visibleCount === 1 ? "book" : "books"} read in ${year}`;
+        // Update reading count
+        if (visibleCount === 0) {
+            countDisplay.textContent = "No matching reads found.";
+        } else if (activeYear === "all") {
+            countDisplay.textContent =
+            `${visibleCount} ${visibleCount === 1 ? "read" : "reads"} since 2017`;
+        } else {
+            countDisplay.textContent =
+            `${visibleCount} ${visibleCount === 1 ? "read" : "reads"} in ${activeYear}`;
+        }
 
         sortBooks(currentSort, false);
 
     }
 
+    // Sort visible books
     function sortBooks(type, toggle = true) {
 
         if (toggle) {
@@ -197,12 +228,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // Search as the user types
+    if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
+    }
+
+    // Sorting controls
     sortButtons.forEach(button => {
         button.addEventListener("click", () => {
             sortBooks(button.dataset.sort);
         });
     });
 
+    // Initial display
     updateYear(activeYear);
 
 });
