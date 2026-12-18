@@ -21,6 +21,8 @@ body > main > article {
     margin-right: auto;
 }
 
+p { text-align: left }
+
 /* Reading archive */
 
 .reading-list {
