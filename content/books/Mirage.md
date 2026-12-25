@@ -9,5 +9,5 @@ cast:
 media:
   - Book
 rating: 3
-reread: true
+reread: false
 ---

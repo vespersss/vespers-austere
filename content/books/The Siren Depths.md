@@ -11,4 +11,5 @@ media:
 rating: 5
 series:
   - Raksura
+reread: true
 ---

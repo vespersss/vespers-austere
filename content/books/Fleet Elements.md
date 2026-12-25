@@ -11,5 +11,5 @@ media:
 rating: 3
 series:
   - Praxis
-reread: true
+reread: false
 ---

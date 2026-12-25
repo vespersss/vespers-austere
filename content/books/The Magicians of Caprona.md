@@ -11,5 +11,5 @@ media:
 rating: 5
 series:
   - Chrestomanci
-reread: true
+reread: false
 ---

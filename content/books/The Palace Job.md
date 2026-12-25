@@ -6,10 +6,11 @@ tags: []
 2nd date finished: 2023-01-06
 author:
   - Patrick Weekes
-cast: 
+cast:
 media:
   - Book
 rating: 4
 series:
   - Rogues of the Republic
+reread: true
 ---
