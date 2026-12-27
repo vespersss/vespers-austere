@@ -4,7 +4,7 @@ date accessed: 2025/10/07 - Tuesday, October 07, 2025 at 16:52:38
 tags: []
 1st date finished: 2022-07-01
 author:
-  - Iain Banks
+  - Iain M. Banks
 cast:
 media:
   - Book
