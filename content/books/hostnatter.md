@@ -11,5 +11,6 @@ author:
   - magneticwave
 media:
   - Fanfic
+  - Book
 rating: 5
 ---
