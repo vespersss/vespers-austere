@@ -18,5 +18,5 @@ review:
 series:
   - Game of Thrones
   - Pacific Rim
-title: '"if you push yourself then I will pull you on (I will be with you in the fray)"'
+title: if you push yourself then I will pull you on (I will be with you in the fray)
 ---
